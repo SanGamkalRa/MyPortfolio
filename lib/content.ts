@@ -53,8 +53,7 @@ export const roles: Role[] = [
     title: "Full Stack Developer",
     company: "Unyceet",
     location: "Hamilton, New Zealand",
-    dates: "Mar 2026 — now",
-    current: true,
+    dates: "Mar 2026 — Jun 2026",
     points: [
       "Work across the merchant portal front end in React and TypeScript: dashboard, sign-up and login, profile pages and receipt configuration.",
       "Write the backend endpoints behind it with Node and Hono on Cloudflare, mostly merchant data and keeping it in step with the systems we talk to.",

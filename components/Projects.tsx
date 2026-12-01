@@ -1,44 +1,37 @@
 import { projects } from "@/lib/content";
-import type { CSSProperties } from "react";
 
 export default function Projects() {
   return (
-    <section className="section" id="projects">
-      <h2 className="section__title" data-reveal>
-        Projects
-      </h2>
-
-      <div className="projects">
-        {projects.map((project, i) => (
-          <article
-            className="project"
-            key={project.name}
-            data-reveal
-            style={{ "--i": i % 4 } as CSSProperties}
-          >
-            <div className="project__head">
-              <h3 className="project__name">
-                {project.link ? (
-                  <a href={project.link} target="_blank" rel="noreferrer">
-                    {project.name}
-                  </a>
-                ) : (
-                  project.name
-                )}
-              </h3>
-              <p className="project__platform">{project.platform}</p>
-            </div>
-
-            <p className="project__body">{project.summary}</p>
-            <p className="project__detail">{project.detail}</p>
-
-            <ul className="project__stack">
-              {project.stack.map((tech) => (
-                <li key={tech}>{tech}</li>
-              ))}
-            </ul>
-          </article>
-        ))}
+    <section id="projects" className="block">
+      <div className="wrap">
+        <h2 className="block__title">Selected projects</h2>
+        <div className="works">
+          {projects.map((p) => (
+            <article className="work" key={p.name}>
+              <div>
+                <h3 className="work__name">
+                  {p.link ? (
+                    <a href={p.link} target="_blank" rel="noreferrer">
+                      {p.name}
+                    </a>
+                  ) : (
+                    p.name
+                  )}
+                </h3>
+                <p className="work__platform">{p.platform}</p>
+              </div>
+              <div className="work__text">
+                <p className="work__summary">{p.summary}</p>
+                <p className="work__detail">{p.detail}</p>
+              </div>
+              <ul className="work__stack" aria-label="Technologies">
+                {p.stack.map((s) => (
+                  <li key={s}>{s}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );

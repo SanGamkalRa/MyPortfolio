@@ -1,67 +1,46 @@
-import type { CSSProperties } from "react";
-import Ledger from "@/components/Ledger";
-import { profile } from "@/lib/content";
+import { ledger, profile } from "@/lib/content";
 
 export default function Banner() {
-    const letters = Array.from(profile.name);
+  return (
+    <section id="top" className="hero">
+      <div className="hero__copy">
+        <p className="status">
+          <span className="status__dot" aria-hidden="true" />
+          {profile.location}
+        </p>
+        <h1 className="hero__title">{profile.name}</h1>
+        <p className="hero__role">{profile.role}</p>
+        <p className="hero__lede">{profile.intro}</p>
+        <div className="hero__actions">
+          <a className="btn btn--solid" href="#contact">
+            Get in touch
+          </a>
+          <a className="btn btn--line" href="#projects">
+            See my work
+          </a>
+        </div>
+      </div>
 
-    return (
-        <section className="banner">
-            <div className="banner__inner">
-                <p className="banner__eyebrow">
-                    <span className="banner__dot" aria-hidden="true" />
-                    {profile.availability}
-                </p>
-
-                {/* Split into letters so the name types itself in on load.
-            aria-label keeps it as one word for screen readers. */}
-                <h1 className="banner__name" aria-label={profile.name}>
-                    {letters.map((letter, i) => (
-                        <span
-                            key={`${letter}-${i}`}
-                            className="banner__letter"
-                            style={{ "--i": i } as CSSProperties}
-                            aria-hidden="true"
-                        >
-                            {letter === " " ? "\u00A0" : letter}
-                        </span>
-                    ))}
-                </h1>
-
-                <h2 className="banner__headline">
-                    I build the software businesses run their day on.
-                </h2>
-
-                <p className="banner__intro">{profile.intro}</p>
-
-                <div className="banner__actions">
-                    <a className="btn btn--gold" href={profile.cv} download>
-                        Download CV
-                    </a>
-                    <a
-                        className="btn btn--ghost"
-                        href={profile.linkedin}
-                        target="_blank"
-                        rel="noreferrer"
-                    >
-                        LinkedIn
-                    </a>
-                    <a
-                        className="btn btn--ghost"
-                        href={profile.github}
-                        target="_blank"
-                        rel="noreferrer"
-                    >
-                        GitHub
-                    </a>
-                </div>
-
-                <Ledger />
-            </div>
-
-            <span className="banner__scroll" aria-hidden="true">
-                <span className="banner__scrollLine" />
-            </span>
-        </section>
-    );
+      <div className="facts">
+        <dl>
+          <div className="facts__row">
+            <dt>Based in</dt>
+            <dd>{profile.location}</dd>
+          </div>
+          <div className="facts__row">
+            <dt>Work rights</dt>
+            <dd>{profile.availability}</dd>
+          </div>
+        </dl>
+        <ul className="facts__ledger">
+          {ledger.map((l) => (
+            <li key={l.label}>
+              <span className="facts__num">{l.value}</span>
+              <span className="facts__cap">{l.label}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
 }

@@ -1,41 +1,34 @@
 import { roles } from "@/lib/content";
-import type { CSSProperties } from "react";
 
 export default function Work() {
   return (
-    <section className="section" id="work">
-      <h2 className="section__title" data-reveal>
-        Work
-      </h2>
-
-    {roles.map((role, i) => (
-  <article
-    className="role"
-    key={`${role.company}-${role.dates}`}
-    data-reveal
-    style={{ "--i": i } as CSSProperties}
-  >
-          <div className="role__head">
-            <div>
-              <h3 className="role__title">{role.title}</h3>
-              <p className="role__where">
-                {role.company}, {role.location}
-              </p>
-            </div>
-            <p
-              className={role.current ? "role__dates role__now" : "role__dates"}
-            >
-              {role.dates}
-            </p>
-          </div>
-
-          <ul className="role__points">
-            {role.points.map((point) => (
-              <li key={point}>{point}</li>
-            ))}
-          </ul>
-        </article>
-      ))}
+    <section id="work" className="block">
+      <div className="wrap split">
+        <h2 className="split__title">Experience</h2>
+        <div className="split__body">
+          {roles.map((r) => (
+            <article className="job" key={r.title + r.company}>
+              <div className="job__head">
+                <div>
+                  <h3 className="job__role">
+                    {r.title}
+                    {r.current && <span className="job__tag">Current</span>}
+                  </h3>
+                  <p className="job__where">
+                    {r.company}, {r.location}
+                  </p>
+                </div>
+                <p className="job__dates">{r.dates}</p>
+              </div>
+              <ul className="job__points">
+                {r.points.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }
