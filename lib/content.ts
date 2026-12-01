@@ -38,6 +38,18 @@ export type Role = {
 
 export const roles: Role[] = [
   {
+  title: "Mobile Application Developer",
+  company: "Astute Access",
+  location: "Auckland, New Zealand",
+  dates: "Nov 2026 — now",
+  current: true,
+  points: [
+    "Develop and maintain mobile applications using Swift and Kotlin, focusing on reliable, user-friendly experiences across iOS and Android.",
+    "Work on mobile application features, integrating APIs and handling application data to support core product functionality.",
+    "Collaborate with the development team to implement new features, improve application performance, and maintain code quality across the mobile platforms.",
+  ],
+},
+  {
     title: "Full Stack Developer",
     company: "Unyceet",
     location: "Hamilton, New Zealand",
