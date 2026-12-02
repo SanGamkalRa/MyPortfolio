@@ -4,22 +4,28 @@ export default function Background() {
   return (
     <section id="skills" className="block">
       <div className="wrap split">
-        <h2 className="split__title">Skills and study</h2>
+        <h2 className="split__title" data-reveal>
+          Skills and study
+        </h2>
         <div className="split__body">
           <div className="toolbox">
-            {skills.map((s) => (
-              <div key={s.group}>
+            {skills.map((s, i) => (
+              <div
+                key={s.group}
+                data-reveal
+                style={{ "--i": i } as React.CSSProperties}
+              >
                 <h3 className="toolbox__group">{s.group}</h3>
                 <ul className="chips">
-                  {s.items.map((i) => (
-                    <li key={i}>{i}</li>
+                  {s.items.map((item) => (
+                    <li key={item}>{item}</li>
                   ))}
                 </ul>
               </div>
             ))}
           </div>
 
-          <div className="study">
+          <div className="study" data-reveal>
             {education.map((e) => (
               <div className="study__row" key={e.qualification}>
                 <div>
