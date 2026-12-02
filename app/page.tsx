@@ -2,6 +2,7 @@ import Background from "@/components/Background";
 import Banner from "@/components/Banner";
 import Contact from "@/components/Contact";
 import Projects from "@/components/Projects";
+import Reveals from "@/components/Reveals";
 import TopBar from "@/components/TopBar";
 import Work from "@/components/Work";
 import { profile } from "@/lib/content";
@@ -9,6 +10,7 @@ import { profile } from "@/lib/content";
 export default function Home() {
   return (
     <>
+      <Reveals />
       <TopBar />
 
       <main id="main">

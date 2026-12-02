@@ -6,7 +6,7 @@
 export const profile = {
   name: "Sangam Kumar",
   role: "Full stack developer",
-  location: "Hamilton, New Zealand",
+  location: "Auckland, New Zealand",
   availability: "Post-study work visa, valid 3 years. Full NZ work rights.",
   intro:
     "I build web and mobile products in React, React Native, TypeScript and Node. Most of my work has been ERP systems and the internal tools that businesses actually run on: stock and sales platforms, job scheduling for field technicians, and a merchant portal for a digital receipt product here in Hamilton.",
